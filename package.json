@@ -1,0 +1,21 @@
+{
+  "name": "nayas-foundation",
+  "version": "1.0.0",
+  "description": "Nayas Foundation - Heart Cardio Foundation Website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "npx prisma generate",
+    "vercel-build": "npx prisma generate",
+    "seed": "node prisma/seed-vercel.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "ejs": "^3.1.10",
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "prisma": "^5.22.0"
+  }
+}

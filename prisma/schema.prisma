@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  year        Int
+  imageUrl    String?
+  createdAt   DateTime @default(now())
+}
+
+model GalleryItem {
+  id       Int      @id @default(autoincrement())
+  imageUrl String
+  location String
+  year     Int
+  caption  String?
+  createdAt DateTime @default(now())
+}
+
+model Donation {
+  id         Int      @id @default(autoincrement())
+  donorName  String?
+  amount     Float
+  method     String
+  reference  String?
+  message    String?
+  createdAt  DateTime @default(now())
+}
+
+model SiteStat {
+  id    Int    @id @default(autoincrement())
+  label String @unique
+  value Int
+}

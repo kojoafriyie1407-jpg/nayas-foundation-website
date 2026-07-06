@@ -1,0 +1,69 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<section class="relative py-24 bg-gradient-to-br from-dark via-dark-light to-dark overflow-hidden">
+  <div class="absolute inset-0 overflow-hidden">
+    <div class="absolute top-20 left-20 w-72 h-72 bg-primary/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 right-20 w-72 h-72 bg-gold/5 rounded-full blur-3xl"></div>
+  </div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <span class="text-primary font-semibold text-sm tracking-widest uppercase">Our Journey</span>
+    <h1 class="text-5xl md:text-6xl font-extrabold text-white mt-3 mb-4">Photo Gallery</h1>
+    <p class="text-xl text-gray-300 max-w-2xl mx-auto">Moments captured from our heart care missions across communities</p>
+    <div class="w-20 h-1 bg-gradient-to-r from-primary to-gold mx-auto mt-6 rounded-full"></div>
+  </div>
+</section>
+
+<section class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <%
+        var allItems = galleryItems.length > 0 ? galleryItems : [
+          { imageUrl: '', location: 'Accra, Ghana', year: 2026, caption: 'Community heart screening outreach' },
+          { imageUrl: '', location: 'Kumasi, Ghana', year: 2025, caption: 'Cardio health awareness program' },
+          { imageUrl: '', location: 'Tamale, Ghana', year: 2025, caption: 'Free blood pressure check-ups' },
+          { imageUrl: '', location: 'Cape Coast, Ghana', year: 2024, caption: 'Heart health education seminar' },
+          { imageUrl: '', location: 'Takoradi, Ghana', year: 2024, caption: 'Medical outreach to rural communities' },
+          { imageUrl: '', location: 'Ho, Ghana', year: 2023, caption: 'Partnership with local clinics' }
+        ];
+      %>
+      <% allItems.forEach(function(item) { %>
+        <div class="group relative bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
+          <div class="relative h-64 overflow-hidden">
+            <% if (item.imageUrl) { %>
+              <img src="<%- item.imageUrl %>" alt="<%- item.caption %>" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" onerror="this.classList.add('hidden');this.parentElement.querySelector('.gallery-fallback').classList.remove('hidden')" />
+              <div class="gallery-fallback hidden w-full h-full bg-gradient-to-br from-primary/30 via-white to-gold/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                <span class="text-8xl opacity-50">❤️</span>
+              </div>
+            <% } else { %>
+              <div class="w-full h-full bg-gradient-to-br from-primary/30 via-white to-gold/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                <span class="text-8xl opacity-50 group-hover:opacity-100 transition-opacity duration-500">❤️</span>
+              </div>
+            <% } %>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="absolute bottom-4 left-4 right-4 transform translate-y-8 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+              <p class="text-white text-sm font-medium"><%= item.caption %></p>
+            </div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="text-gray-700 font-medium"><%= item.location %></span>
+              </div>
+              <span class="text-xs font-bold text-white bg-primary px-3 py-1 rounded-full"><%= item.year %></span>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+<script src="/js/main.js"></script>
+</body>
+</html>
